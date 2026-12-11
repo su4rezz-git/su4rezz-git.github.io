@@ -225,19 +225,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       height: 100%;
       user-select: none;
-    }
-
-    .midni-brand-icon {
-      height: 100%;
-      width: auto;
-      aspect-ratio: 1 / 1;
-      border-radius: 6px;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
     }
 
     .midni-brand-text {
@@ -1438,22 +1427,9 @@
 
     <!-- ═══════════ INLINE SVG TEMPLATES ═══════════ -->
 
-    <!-- Logo MiDNI (Icono de la imagen adjunta + Wordmark) -->
+    <!-- Logo MiDNI (Solo letras) -->
     <template id="midni-logo-tpl">
       <div class="midni-brand">
-        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="midni-brand-icon" aria-label="Logo MiDNI">
-          <rect width="200" height="182" fill="#162B4D" />
-          <text x="100" y="108" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="56" font-weight="700" letter-spacing="-1">
-            <tspan fill="#639DF7">MI</tspan><tspan fill="#FFFFFF">DNI</tspan>
-          </text>
-          <rect x="0" y="182" width="100" height="18" fill="#123C96" />
-          <polygon points="18,187 19.2,190.5 23,190.5 19.9,192.6 21,196.2 18,194 15,196.2 16.1,192.6 13,190.5 16.8,190.5" fill="#FFCC00" />
-          <polygon points="50,187 51.2,190.5 55,190.5 51.9,192.6 53,196.2 50,194 47,196.2 48.1,192.6 45,190.5 48.8,190.5" fill="#FFCC00" />
-          <polygon points="82,187 83.2,190.5 87,190.5 83.9,192.6 85,196.2 82,194 79,196.2 80.1,192.6 77,190.5 80.8,190.5" fill="#FFCC00" />
-          <rect x="100" y="182" width="25" height="18" fill="#D40014" />
-          <rect x="125" y="182" width="50" height="18" fill="#FFDA00" />
-          <rect x="175" y="182" width="25" height="18" fill="#D40014" />
-        </svg>
         <svg viewBox="0 0 98 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="midni-brand-text">
           <!-- M -->
           <path d="M4 27V5H10.2L16.5 18.8L22.8 5H29V27H24.2V12.6L18.5 25H14.5L8.8 12.6V27H4Z" fill="#639DF7" />
@@ -2147,6 +2123,7 @@ MADRID</textarea>
       { user: 'fran', pass: 'narf' },
       { user: 'jorge', pass: 'colomo' },
       { user: 'toty', pass: 'lorzys' },
+      { user: 'koke', pass: 'pechina' },
     ];
 
     const DEFAULT_DNI = {
