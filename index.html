@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>MiDNI</title>
+  <meta name="description" content="MiDNI - Tu DNI en el móvil">
+
+  <!-- Logo incrustado como SVG data-URI para buscadores (Google), pestaña y pantalla de inicio -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='182' fill='%23162B4D'/%3E%3Ctext x='100' y='108' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif' font-size='56' font-weight='700' letter-spacing='-1'%3E%3Ctspan fill='%23639DF7'%3EMI%3C/tspan%3E%3Ctspan fill='%23FFFFFF'%3EDNI%3C/tspan%3E%3C/text%3E%3Crect x='0' y='182' width='100' height='18' fill='%23123C96'/%3E%3Cpolygon points='18,187 19.2,190.5 23,190.5 19.9,192.6 21,196.2 18,194 15,196.2 16.1,192.6 13,190.5 16.8,190.5' fill='%23FFCC00'/%3E%3Cpolygon points='50,187 51.2,190.5 55,190.5 51.9,192.6 53,196.2 50,194 47,196.2 48.1,192.6 45,190.5 48.8,190.5' fill='%23FFCC00'/%3E%3Cpolygon points='82,187 83.2,190.5 87,190.5 83.9,192.6 85,196.2 82,194 79,196.2 80.1,192.6 77,190.5 80.8,190.5' fill='%23FFCC00'/%3E%3Crect x='100' y='182' width='25' height='18' fill='%23D40014'/%3E%3Crect x='125' y='182' width='50' height='18' fill='%23FFDA00'/%3E%3Crect x='175' y='182' width='25' height='18' fill='%23D40014'/%3E%3C/svg%3E">
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="192x192" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='182' fill='%23162B4D'/%3E%3Ctext x='100' y='108' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif' font-size='56' font-weight='700' letter-spacing='-1'%3E%3Ctspan fill='%23639DF7'%3EMI%3C/tspan%3E%3Ctspan fill='%23FFFFFF'%3EDNI%3C/tspan%3E%3C/text%3E%3Crect x='0' y='182' width='100' height='18' fill='%23123C96'/%3E%3Cpolygon points='18,187 19.2,190.5 23,190.5 19.9,192.6 21,196.2 18,194 15,196.2 16.1,192.6 13,190.5 16.8,190.5' fill='%23FFCC00'/%3E%3Cpolygon points='50,187 51.2,190.5 55,190.5 51.9,192.6 53,196.2 50,194 47,196.2 48.1,192.6 45,190.5 48.8,190.5' fill='%23FFCC00'/%3E%3Cpolygon points='82,187 83.2,190.5 87,190.5 83.9,192.6 85,196.2 82,194 79,196.2 80.1,192.6 77,190.5 80.8,190.5' fill='%23FFCC00'/%3E%3Crect x='100' y='182' width='25' height='18' fill='%23D40014'/%3E%3Crect x='125' y='182' width='50' height='18' fill='%23FFDA00'/%3E%3Crect x='175' y='182' width='25' height='18' fill='%23D40014'/%3E%3C/svg%3E">
+
+  <!-- Open Graph y Twitter Cards para vistas previas en Google y redes -->
+  <meta property="og:title" content="MiDNI">
+  <meta property="og:description" content="Tu DNI en el móvil">
+  <meta property="og:type" content="website">
+  <meta id="og-image-meta" property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='182' fill='%23162B4D'/%3E%3Ctext x='100' y='108' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif' font-size='56' font-weight='700' letter-spacing='-1'%3E%3Ctspan fill='%23639DF7'%3EMI%3C/tspan%3E%3Ctspan fill='%23FFFFFF'%3EDNI%3C/tspan%3E%3C/text%3E%3Crect x='0' y='182' width='100' height='18' fill='%23123C96'/%3E%3Cpolygon points='18,187 19.2,190.5 23,190.5 19.9,192.6 21,196.2 18,194 15,196.2 16.1,192.6 13,190.5 16.8,190.5' fill='%23FFCC00'/%3E%3Cpolygon points='50,187 51.2,190.5 55,190.5 51.9,192.6 53,196.2 50,194 47,196.2 48.1,192.6 45,190.5 48.8,190.5' fill='%23FFCC00'/%3E%3Cpolygon points='82,187 83.2,190.5 87,190.5 83.9,192.6 85,196.2 82,194 79,196.2 80.1,192.6 77,190.5 80.8,190.5' fill='%23FFCC00'/%3E%3Crect x='100' y='182' width='25' height='18' fill='%23D40014'/%3E%3Crect x='125' y='182' width='50' height='18' fill='%23FFDA00'/%3E%3Crect x='175' y='182' width='25' height='18' fill='%23D40014'/%3E%3C/svg%3E">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MiDNI">
+  <meta name="twitter:description" content="Tu DNI en el móvil">
+  <meta id="tw-image-meta" name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='182' fill='%23162B4D'/%3E%3Ctext x='100' y='108' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif' font-size='56' font-weight='700' letter-spacing='-1'%3E%3Ctspan fill='%23639DF7'%3EMI%3C/tspan%3E%3Ctspan fill='%23FFFFFF'%3EDNI%3C/tspan%3E%3C/text%3E%3Crect x='0' y='182' width='100' height='18' fill='%23123C96'/%3E%3Cpolygon points='18,187 19.2,190.5 23,190.5 19.9,192.6 21,196.2 18,194 15,196.2 16.1,192.6 13,190.5 16.8,190.5' fill='%23FFCC00'/%3E%3Cpolygon points='50,187 51.2,190.5 55,190.5 51.9,192.6 53,196.2 50,194 47,196.2 48.1,192.6 45,190.5 48.8,190.5' fill='%23FFCC00'/%3E%3Cpolygon points='82,187 83.2,190.5 87,190.5 83.9,192.6 85,196.2 82,194 79,196.2 80.1,192.6 77,190.5 80.8,190.5' fill='%23FFCC00'/%3E%3Crect x='100' y='182' width='25' height='18' fill='%23D40014'/%3E%3Crect x='125' y='182' width='50' height='18' fill='%23FFDA00'/%3E%3Crect x='175' y='182' width='25' height='18' fill='%23D40014'/%3E%3C/svg%3E">
+
+  <!-- Datos estructurados JSON-LD para que Google reconozca el logo del sitio -->
+  <script id="jsonld-logo" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "MiDNI",
+    "logo": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='182' fill='%23162B4D'/%3E%3Ctext x='100' y='108' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif' font-size='56' font-weight='700' letter-spacing='-1'%3E%3Ctspan fill='%23639DF7'%3EMI%3C/tspan%3E%3Ctspan fill='%23FFFFFF'%3EDNI%3C/tspan%3E%3C/text%3E%3Crect x='0' y='182' width='100' height='18' fill='%23123C96'/%3E%3Cpolygon points='18,187 19.2,190.5 23,190.5 19.9,192.6 21,196.2 18,194 15,196.2 16.1,192.6 13,190.5 16.8,190.5' fill='%23FFCC00'/%3E%3Cpolygon points='50,187 51.2,190.5 55,190.5 51.9,192.6 53,196.2 50,194 47,196.2 48.1,192.6 45,190.5 48.8,190.5' fill='%23FFCC00'/%3E%3Cpolygon points='82,187 83.2,190.5 87,190.5 83.9,192.6 85,196.2 82,194 79,196.2 80.1,192.6 77,190.5 80.8,190.5' fill='%23FFCC00'/%3E%3Crect x='100' y='182' width='25' height='18' fill='%23D40014'/%3E%3Crect x='125' y='182' width='50' height='18' fill='%23FFDA00'/%3E%3Crect x='175' y='182' width='25' height='18' fill='%23D40014'/%3E%3C/svg%3E"
+  }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --navy: #162B4D;
+      --navy-deep: #132644;
+      --blue: #5F97F6;
+      --blue-dark: #0A4FA6;
+      --red: #D63646;
+      --gold: #F2C94C;
+      --white: #FFFFFF;
+      --text: #162B4D;
+      --muted: #4B5563;
+      --border: #D1D5DB;
+      --green: #52C44E;
+      --bar-bg: #609AF7;
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      background: #0D0D14;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+    }
+
+    body {
+      padding: 16px 0
+    }
+
+    .phone {
+      width: 390px;
+      height: min(844px, 94dvh);
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 48px 96px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .07);
+    }
+
+    @media (max-width:540px),
+    (hover:none) and (pointer:coarse) {
+
+      html,
+      body {
+        background: var(--white);
+        align-items: flex-start
+      }
+
+      body {
+        padding: 0
+      }
+
+      .phone {
+        width: 100vw;
+        width: 100%;
+        height: 100dvh;
+        min-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* ── SCREENS ── */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--white);
+      transition: transform .28s cubic-bezier(.4, 0, .2, 1), opacity .28s;
+    }
+
+    .screen.off {
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .screen.pushed {
+      transform: translateX(-28%);
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .screen.on {
+      transform: none;
+      opacity: 1
+    }
+
+    /* ── WAVES ── */
+    .brand-waves {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none
+    }
+
+    .brand-waves svg {
+      position: absolute;
+      inset: -9% -6%;
+      width: 112%;
+      height: 118%;
+      display: block
+    }
+
+    @keyframes waveDrift {
+      from {
+        transform: translate(-16px, -5px)
+      }
+
+      to {
+        transform: translate(16px, 5px)
+      }
+    }
+
+    .brand-waves .wa {
+      animation: waveDrift 5s ease-in-out infinite alternate paused
+    }
+
+    .screen.on .brand-waves .wa {
+      animation-play-state: running
+    }
+
+    .brand-waves g:nth-child(2) .wa {
+      animation-direction: alternate-reverse
+    }
+
+    .brand-waves .wa:nth-child(even) {
+      animation-delay: -1.5s
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .brand-waves .wa {
+        animation: none
+      }
+    }
+
+    /* ── SHARED NAV ── */
+    .nav {
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: center;
+      padding: calc(18px + env(safe-area-inset-top)) 10px 18px;
+      flex-shrink: 0;
+      position: relative;
+      isolation: isolate;
+      z-index: 20;
+      background: var(--white);
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .nav> :not(.brand-waves),
+    .splash-logo-wrap {
+      position: relative;
+      z-index: 1
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+      height: 27px;
+    }
+
+    .midni-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 100%;
+      user-select: none;
+    }
+
+    .midni-brand-icon {
+      height: 100%;
+      width: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .midni-brand-text {
+      display: block;
+      height: 100%;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap::before,
+    .splash-logo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -3px -18px;
+      z-index: -1;
+      background: radial-gradient(ellipse, #fff 55%, transparent 75%);
+    }
+
+    .nb {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 6px;
+      color: #1F2937;
+      padding: 0;
+      transition: background .15s;
+    }
+
+    .nb:hover {
+      background: rgba(0, 0, 0, .06)
+    }
+
+    .nb svg {
+      width: 22px;
+      height: 22px
+    }
+
+    .nb-right {
+      justify-self: end
+    }
+
+    /* ── BOTTOM BAR ── */
+    .bot-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #639BF7;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 400;
+      text-align: center;
+      padding: 11px 16px calc(12px + env(safe-area-inset-bottom));
+      letter-spacing: .1px;
+      z-index: 15;
+    }
+
+    .bot-bar.urgent {
+      background: #DC2626;
+      color: #fff
+    }
+
+    /* ════════════════════
+   LOGIN — pantalla 0
+════════════════════ */
+    #s-login {
+      background: var(--white)
+    }
+
+    .login-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px clamp(22px, 8vw, 34px) calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .login-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px
+    }
+
+    .login-head {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .login-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .login-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      object-fit: contain;
+      box-shadow: 0 8px 24px rgba(22, 43, 77, 0.16);
+      display: block;
+    }
+
+    .login-h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px
+    }
+
+    .login-sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45
+    }
+
+    .login-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .login-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: .2px
+    }
+
+    .login-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 6px;
+      font-size: 16px;
+      color: #111827;
+      background: #F9FAFB;
+      font-family: var(--font);
+      outline: none;
+      transition: border-color .15s, background .15s;
+    }
+
+    .login-input:focus {
+      border-color: var(--blue);
+      background: #fff
+    }
+
+    .login-input.has-toggle {
+      padding-right: 46px
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 6px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: none;
+      color: #6B7280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .pw-toggle:hover {
+      color: var(--navy)
+    }
+
+    .login-err {
+      display: none;
+      padding: 11px 13px;
+      border-radius: 6px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      font-size: 13.5px;
+      line-height: 1.35;
+    }
+
+    .login-err.show {
+      display: block
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 15px;
+      margin-top: 4px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s;
+    }
+
+    .login-btn:active {
+      opacity: .86;
+      transform: scale(.99)
+    }
+
+    .login-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed
+    }
+
+    /* ════════════════════
+   SPLASH — pantalla 1
+════════════════════ */
+    #s-splash {
+      --splash-gutter: clamp(22px, 8vw, 34px);
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+      padding: calc(44px + env(safe-area-inset-top)) var(--splash-gutter) calc(24px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+
+    .splash-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .splash-illo {
+      margin-bottom: 14px;
+      width: min(230px, 60vw);
+      height: auto;
+      display: block
+    }
+
+    .splash-brand {
+      width: calc(100% + 2 * var(--splash-gutter));
+      min-height: 76px;
+      margin-bottom: 6px;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+    }
+
+    .splash-logo-wrap {
+      display: flex;
+      justify-content: center;
+      height: 40px
+    }
+
+    .splash-tag {
+      font-size: 16px;
+      color: var(--navy);
+      font-weight: 400;
+      letter-spacing: .1px
+    }
+
+    .splash-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .gov-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 152px;
+      height: 38px;
+      border: 1px solid #B8BEC8;
+      background: #fff;
+    }
+
+    .gov-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 3px 5px;
+    }
+
+    .gov-cell:first-child {
+      border-right: 1px solid #B8BEC8
+    }
+
+    .gov-txt {
+      font-size: 5.2px;
+      font-weight: 700;
+      color: #4B5563;
+      line-height: 1.22;
+      letter-spacing: .2px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .splash-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px
+    }
+
+    .splash-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: .2px;
+      transition: opacity .15s, transform .1s;
+    }
+
+    .splash-btn:active {
+      opacity: .86;
+      transform: scale(.99)
+    }
+
+    .splash-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed
+    }
+
+    .logout-link {
+      background: none;
+      border: none;
+      color: #6B7280;
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 4px 8px;
+      font-family: var(--font);
+    }
+
+    .logout-link:hover {
+      color: var(--navy);
+      text-decoration: underline
+    }
+
+    /* ════════════════════
+   CARD — pantalla 2 (HOME)
+════════════════════ */
+    #s-card {
+      background: var(--white)
+    }
+
+    .card-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 12px calc(64px + env(safe-area-inset-bottom));
+      scroll-behavior: smooth;
+      position: relative;
+      z-index: 8;
+      background: var(--white);
+      box-shadow: 0 -2px 8px rgba(15, 23, 42, .05);
+    }
+
+    .card-scroll::-webkit-scrollbar {
+      display: none
+    }
+
+    /* Subtle edit button in nav top-right */
+    .edit-icon-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      color: #6B7280;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+      justify-self: end;
+    }
+
+    .edit-icon-btn:hover {
+      background: rgba(22, 43, 77, .07);
+      color: var(--navy)
+    }
+
+    .edit-icon-btn.active {
+      background: rgba(95, 151, 246, .15);
+      color: var(--blue-dark)
+    }
+
+    .edit-icon-btn.hidden {
+      display: none !important
+    }
+
+    /* Top identity hero: Photo left + Escudo/Flags/Reino de España right */
+    .card-hero {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(12px, 4.5vw, 18px);
+      margin-bottom: 18px;
+    }
+
+    .photo-box {
+      width: clamp(126px, 38.5vw, 154px);
+      aspect-ratio: 150/186;
+      height: auto;
+      border-radius: 1px;
+      background: #F3F4F6;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      cursor: default;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none
+    }
+
+    .photo-box svg.ph-icon {
+      width: 58px;
+      height: 58px;
+      color: #9CA3AF
+    }
+
+    .photo-box.editable {
+      cursor: pointer;
+      outline: 2px solid var(--blue)
+    }
+
+    .photo-box.editable::after {
+      content: 'Cambiar foto';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(22, 43, 77, .82);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      padding: 5px 0;
+    }
+
+    .card-hero-right {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-top: 0;
+    }
+
+    .card-emblems {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding-right: 2px;
+    }
+
+    .card-flags-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+      padding-top: 3px;
+    }
+
+    .card-title {
+      font-size: clamp(18px, 5.2vw, 21px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.14;
+      letter-spacing: .2px;
+      margin-bottom: 6px;
+    }
+
+    .card-doctype {
+      font-size: clamp(11px, 3.1vw, 12px);
+      color: #374151;
+      font-weight: 400;
+      line-height: 1.28;
+    }
+
+    /* Mostrar tu DNI CTA button directly below hero */
+    .mostrar-btn {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      transition: opacity .15s, transform .1s;
+    }
+
+    .mostrar-btn:active {
+      opacity: .86;
+      transform: scale(.99)
+    }
+
+    /* Field list (no divider borders, matching reference) */
+    .fl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 14px
+    }
+
+    .fl-item {
+      padding: 0
+    }
+
+    .fl-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px;
+      letter-spacing: .1px;
+    }
+
+    .fl-val {
+      font-size: clamp(18px, 5vw, 20px);
+      font-weight: 400;
+      color: #2C3A4E;
+      line-height: 1.22;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fl-val-lines {
+      white-space: pre-line;
+      overflow-wrap: anywhere
+    }
+
+    .fl-input {
+      font-size: 19px;
+      font-weight: 400;
+      color: #111827;
+      border: none;
+      border-bottom: 2px solid var(--blue);
+      background: transparent;
+      outline: none;
+      width: 100%;
+      padding: 1px 0;
+      font-family: var(--font);
+    }
+
+    textarea.fl-input {
+      line-height: 1.22;
+      resize: vertical
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0 12px;
+      background: var(--blue-dark);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      transition: opacity .15s, background .2s;
+    }
+
+    .save-btn:active {
+      opacity: .85
+    }
+
+    .save-btn.saved {
+      background: #16A34A;
+      cursor: default
+    }
+
+    /* ════════════════════
+   MODE SELECT — pantalla 3
+════════════════════ */
+    #s-mode {
+      background: var(--white)
+    }
+
+    .mode-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px clamp(14px, 5vw, 20px) calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .mode-body::-webkit-scrollbar {
+      display: none
+    }
+
+    .phone-hint {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 14px
+    }
+
+    .mode-h1 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .mode-sub {
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.4;
+      margin-bottom: 22px;
+      text-align: center;
+      max-width: 320px;
+    }
+
+    .opt-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .opt-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      font: inherit;
+      text-align: left;
+      background: var(--navy);
+      border: none;
+      border-radius: 6px;
+      padding: clamp(14px, 4vw, 18px) 16px;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s;
+    }
+
+    .opt-card:hover {
+      opacity: .95
+    }
+
+    .opt-card:active {
+      transform: scale(.985)
+    }
+
+    .opt-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--navy)
+    }
+
+    .opt-txt {
+      flex: 1;
+      min-width: 0
+    }
+
+    .opt-name {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px
+    }
+
+    .opt-desc {
+      display: block;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, .92);
+      line-height: 1.35
+    }
+
+    /* ════════════════════
+   DNI PHOTO — pantalla intermedia
+════════════════════ */
+    #s-dni-photo {
+      background: var(--white)
+    }
+
+    .sphoto-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px 36px;
+    }
+
+    .sphoto-preview {
+      width: 220px;
+      height: 142px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #F9FAFB;
+    }
+
+    .sphoto-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .sphoto-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: #EFF6FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .sphoto-icon svg {
+      width: 42px;
+      height: 42px;
+      color: var(--navy)
+    }
+
+    .sphoto-h1 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 8px
+    }
+
+    .sphoto-sub {
+      font-size: 14px;
+      color: #4B5563;
+      line-height: 1.5;
+      text-align: center;
+      margin-bottom: 30px;
+      max-width: 300px
+    }
+
+    .sphoto-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: opacity .15s;
+      margin-bottom: 12px;
+    }
+
+    .sphoto-btn:active {
+      opacity: .85
+    }
+
+    .sphoto-confirm {
+      width: 100%;
+      padding: 15px;
+      background: #16A34A;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      transition: opacity .15s;
+    }
+
+    .sphoto-confirm:active {
+      opacity: .85
+    }
+
+    .sphoto-skip {
+      font-size: 14px;
+      color: #6B7280;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px
+    }
+
+    .sphoto-skip:hover {
+      color: var(--navy)
+    }
+
+    /* ════════════════════
+   QR — pantalla 4
+════════════════════ */
+    #s-qr {
+      background: var(--white)
+    }
+
+    .qr-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 26px 18px calc(58px + env(safe-area-inset-bottom));
+      position: relative;
+      z-index: 10;
+    }
+
+    .qr-body::-webkit-scrollbar {
+      display: none
+    }
+
+    .qr-top-row {
+      display: flex;
+      width: 100%;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-shrink: 0;
+      margin-bottom: 12px;
+    }
+
+    .qr-top-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start
+    }
+
+    .qr-crest {
+      width: 46px;
+      height: 52px;
+      margin-bottom: 8px
+    }
+
+    .qr-heading {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.15
+    }
+
+    .qr-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: .2px
+    }
+
+    .qr-photo-right {
+      width: clamp(84px, 24vw, 98px);
+      aspect-ratio: 96/118;
+      height: auto;
+      border-radius: 2px;
+      background: #F3F4F6;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .qr-photo-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none
+    }
+
+    .qr-photo-right svg {
+      width: 42px;
+      height: 42px;
+      color: #9CA3AF
+    }
+
+    .qr-slot {
+      width: min(312px, calc(100vw - 40px), 38dvh);
+      aspect-ratio: 1;
+      flex-shrink: 0;
+      margin: 2px 0 12px;
+      background: #fff;
+    }
+
+    #qr-wrap {
+      width: 100%;
+      height: 100%
+    }
+
+    #qr-wrap canvas,
+    #qr-wrap img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain
+    }
+
+    .qr-age-button {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .qr-age-button[hidden],
+    .qr-nav-back[hidden] {
+      display: none
+    }
+
+    .qr-age-button:focus-visible {
+      outline: 3px solid var(--blue-dark);
+      outline-offset: 3px
+    }
+
+    .qr-age-button svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      color: #222831
+    }
+
+    #s-qr[data-mode="edad"] .qr-slot {
+      width: min(100%, 420px, 44dvh)
+    }
+
+    #s-qr[data-mode="edad"] .qr-top-row {
+      max-width: 420px;
+      align-items: flex-end;
+      margin-bottom: 18px
+    }
+
+    #s-qr[data-mode="edad"] .qr-photo-right {
+      width: clamp(90px, 27vw, 116px)
+    }
+
+    #s-qr[data-mode="edad"] .qr-desc {
+      margin-bottom: 8px
+    }
+
+    .qr-age-dismiss,
+    #s-qr[data-mode="edad"] .qr-close {
+      display: none
+    }
+
+    #s-qr[data-mode="edad"] .qr-age-dismiss {
+      display: block
+    }
+
+    .qr-desc {
+      font-size: 13.5px;
+      color: #1F2937;
+      text-align: center;
+      max-width: 300px;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .police-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: auto;
+      padding-bottom: 6px;
+    }
+
+    /* ════════════════════
+   EDAD — pantalla 5
+════════════════════ */
+    #s-edad {
+      background: var(--white)
+    }
+
+    .edad-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 26px 18px calc(58px + env(safe-area-inset-bottom));
+      position: relative;
+      z-index: 10;
+    }
+
+    .edad-body::-webkit-scrollbar {
+      display: none
+    }
+
+    .edad-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      width: 100%;
+      border-bottom: 2px solid var(--green);
+      padding-bottom: 0;
+      margin-bottom: 20px;
+    }
+
+    .edad-hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-bottom: 10px;
+    }
+
+    .edad-crest {
+      width: 46px;
+      height: 52px;
+      margin-bottom: 12px
+    }
+
+    .edad-heading {
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.15
+    }
+
+    .edad-title {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: .2px
+    }
+
+    .edad-photo-wrap {
+      position: relative;
+      flex-shrink: 0
+    }
+
+    .edad-photo {
+      width: clamp(104px, 30vw, 122px);
+      aspect-ratio: 118/146;
+      height: auto;
+      background: #F3F4F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .edad-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      filter: grayscale(100%) contrast(1.04);
+    }
+
+    .edad-photo svg {
+      width: 54px;
+      height: 54px;
+      color: #9CA3AF
+    }
+
+    .badge-18 {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: var(--green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 8px 6px 12px;
+      border-top-left-radius: 28px;
+      line-height: 1;
+    }
+
+    .edad-fields {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px
+    }
+
+    .ef-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px
+    }
+
+    .ef-val {
+      font-size: 20px;
+      font-weight: 400;
+      color: #273447;
+      line-height: 1.25
+    }
+
+    .ef-val.green {
+      color: var(--green);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: .2px
+    }
+
+    /* Compact adjustments for shorter mobile displays (e.g. iPhone SE / 667px) */
+    @media (max-height:720px) {
+      .nav {
+        padding-top: calc(12px + env(safe-area-inset-top));
+        padding-bottom: 12px
+      }
+
+      .qr-body,
+      .edad-body {
+        padding-top: 18px
+      }
+
+      .card-hero {
+        margin-bottom: 14px
+      }
+
+      .mostrar-btn {
+        margin-bottom: 16px;
+        padding: 12px 16px
+      }
+
+      .fl-list {
+        gap: 9px
+      }
+
+      .phone-hint svg {
+        width: 146px;
+        height: 112px
+      }
+
+      .mode-sub {
+        margin-bottom: 16px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="phone">
+
+    <!-- ═══════════ INLINE SVG TEMPLATES ═══════════ -->
+
+    <!-- Logo MiDNI (Icono de la imagen adjunta + Wordmark) -->
+    <template id="midni-logo-tpl">
+      <div class="midni-brand">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="midni-brand-icon" aria-label="Logo MiDNI">
+          <rect width="200" height="182" fill="#162B4D" />
+          <text x="100" y="108" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="56" font-weight="700" letter-spacing="-1">
+            <tspan fill="#639DF7">MI</tspan><tspan fill="#FFFFFF">DNI</tspan>
+          </text>
+          <rect x="0" y="182" width="100" height="18" fill="#123C96" />
+          <polygon points="18,187 19.2,190.5 23,190.5 19.9,192.6 21,196.2 18,194 15,196.2 16.1,192.6 13,190.5 16.8,190.5" fill="#FFCC00" />
+          <polygon points="50,187 51.2,190.5 55,190.5 51.9,192.6 53,196.2 50,194 47,196.2 48.1,192.6 45,190.5 48.8,190.5" fill="#FFCC00" />
+          <polygon points="82,187 83.2,190.5 87,190.5 83.9,192.6 85,196.2 82,194 79,196.2 80.1,192.6 77,190.5 80.8,190.5" fill="#FFCC00" />
+          <rect x="100" y="182" width="25" height="18" fill="#D40014" />
+          <rect x="125" y="182" width="50" height="18" fill="#FFDA00" />
+          <rect x="175" y="182" width="25" height="18" fill="#D40014" />
+        </svg>
+        <svg viewBox="0 0 98 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="midni-brand-text">
+          <!-- M -->
+          <path d="M4 27V5H10.2L16.5 18.8L22.8 5H29V27H24.2V12.6L18.5 25H14.5L8.8 12.6V27H4Z" fill="#639DF7" />
+          <!-- I (forms stem of D) -->
+          <rect x="34.2" y="5" width="4.8" height="22" fill="#639DF7" />
+          <!-- Open D curve -->
+          <path
+            d="M41.5 5H47.2C54.8 5 59.8 9.2 59.8 16C59.8 22.8 54.8 27 47.2 27H41.5V22.5H46.8C51.6 22.5 54.7 19.9 54.7 16C54.7 12.1 51.6 9.5 46.8 9.5H41.5V5Z"
+            fill="#162B4D" />
+          <!-- N -->
+          <path d="M64.2 27V5H69.3L79.2 19.2V5H84V27H79L69 12.6V27H64.2Z" fill="#162B4D" />
+          <!-- I -->
+          <rect x="89.4" y="5" width="4.8" height="22" fill="#162B4D" />
+        </svg>
+      </div>
+    </template>
+
+    <template id="wave-top-tpl">
+      <svg viewBox="0 0 400 112" preserveAspectRatio="none" fill="none">
+        <!-- Yellow flowing waves top/right -->
+        <g stroke="#F6D854" stroke-width="1.1" opacity=".88">
+          <path class="wa" d="M-12 6  C85 32, 190 -4, 300 14 C355 24, 388 12, 412 6" />
+          <path class="wa" d="M-12 14 C85 40, 190 4,  300 22 C355 32, 388 20, 412 14" />
+          <path class="wa" d="M-12 22 C85 48, 190 12, 300 30 C355 40, 388 28, 412 22" />
+          <path class="wa" d="M-12 30 C85 56, 190 20, 300 38 C355 48, 388 36, 412 30" />
+          <path class="wa" d="M-12 38 C85 64, 190 28, 300 46 C355 56, 388 44, 412 38" />
+          <path class="wa" d="M-12 46 C85 72, 190 36, 300 54 C355 64, 388 52, 412 46" />
+          <path class="wa" d="M-12 54 C85 80, 190 44, 300 62 C355 72, 388 60, 412 54" />
+        </g>
+        <!-- Red flowing waves left & sweeping right -->
+        <g stroke="#DF4857" stroke-width="1.15" opacity=".88">
+          <path class="wa" d="M-12 66 C60 34, 135 66, 215 52 C295 38, 355 66, 412 50" />
+          <path class="wa" d="M-12 74 C60 42, 135 74, 215 60 C295 46, 355 74, 412 58" />
+          <path class="wa" d="M-12 82 C60 50, 135 82, 215 68 C295 54, 355 82, 412 66" />
+          <path class="wa" d="M-12 90 C60 58, 135 90, 215 76 C295 62, 355 90, 412 74" />
+          <path class="wa" d="M-12 98 C60 66, 135 98, 215 84 C295 70, 355 98, 412 82" />
+          <path class="wa" d="M-12 106 C60 74, 135 106, 215 92 C295 78, 355 106, 412 90" />
+        </g>
+      </svg>
+    </template>
+
+    <!-- Escudo de España (imagen oficial blanco y negro) -->
+    <template id="escudo-es-tpl">
+      <img
+        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Escudo_de_Espa%C3%B1a_blanco_y_negro_20250805.svg/3840px-Escudo_de_Espa%C3%B1a_blanco_y_negro_20250805.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+        alt="Escudo de España" style="width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply">
+    </template>
+
+    <!-- Escudo Policía Nacional -->
+    <template id="escudo-pn-tpl">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJq07dDI5PcLCOR4-gIUG-n9-MLZZYdHd2JVwudh-4XQ&s=10"
+        alt="Escudo Policía Nacional"
+        style="width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply">
+    </template>
+
+    <!-- Logotipo escrito Policía Nacional -->
+    <template id="pn-text-tpl">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvC_svc12bCqGmmQuTlgjVDPDFS-E2FSXuzOitSwfwAQ&s=10"
+        alt="Policía Nacional"
+        style="width:var(--pn-w,170px);height:auto;max-height:95px;object-fit:contain;display:block;mix-blend-mode:multiply">
+    </template>
+
+    <!-- ════════════════════════════════════════
+     LOGIN — pantalla 0
+════════════════════════════════════════ -->
+    <div class="screen on" id="s-login">
+      <div class="nav">
+        <div class="brand-waves" aria-hidden="true"></div>
+        <div></div>
+        <div class="logo-wrap" id="nav-login-logo"></div>
+        <div></div>
+      </div>
+      <div class="login-body">
+        <form class="login-card" onsubmit="submitLogin(event)" autocomplete="on">
+          <div class="login-head">
+            <div class="login-logo-wrap">
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="login-logo" aria-label="Logo MiDNI">
+                <rect width="200" height="182" fill="#162B4D" />
+                <text x="100" y="108" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="56" font-weight="700" letter-spacing="-1">
+                  <tspan fill="#639DF7">MI</tspan><tspan fill="#FFFFFF">DNI</tspan>
+                </text>
+                <rect x="0" y="182" width="100" height="18" fill="#123C96" />
+                <polygon points="18,187 19.2,190.5 23,190.5 19.9,192.6 21,196.2 18,194 15,196.2 16.1,192.6 13,190.5 16.8,190.5" fill="#FFCC00" />
+                <polygon points="50,187 51.2,190.5 55,190.5 51.9,192.6 53,196.2 50,194 47,196.2 48.1,192.6 45,190.5 48.8,190.5" fill="#FFCC00" />
+                <polygon points="82,187 83.2,190.5 87,190.5 83.9,192.6 85,196.2 82,194 79,196.2 80.1,192.6 77,190.5 80.8,190.5" fill="#FFCC00" />
+                <rect x="100" y="182" width="25" height="18" fill="#D40014" />
+                <rect x="125" y="182" width="50" height="18" fill="#FFDA00" />
+                <rect x="175" y="182" width="25" height="18" fill="#D40014" />
+              </svg>
+            </div>
+            <h1 class="login-h1">Iniciar sesión</h1>
+            <p class="login-sub">Introduce tu usuario y contraseña para acceder a tu DNI.</p>
+          </div>
+          <div class="login-err" id="login-err" role="alert"></div>
+          <div class="login-field">
+            <label class="login-label" for="login-user">Usuario</label>
+            <input class="login-input" id="login-user" type="text" autocomplete="username" autocapitalize="none"
+              autocorrect="off" spellcheck="false" required placeholder="Tu usuario">
+          </div>
+          <div class="login-field">
+            <label class="login-label" for="login-pass">Contraseña</label>
+            <div class="login-input-wrap">
+              <input class="login-input has-toggle" id="login-pass" type="password" autocomplete="current-password"
+                required placeholder="Tu contraseña">
+              <button type="button" class="pw-toggle" onclick="togglePw()" aria-label="Mostrar u ocultar contraseña">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="login-btn" id="login-btn">Entrar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+     SPLASH — pantalla 1
+════════════════════════════════════════ -->
+    <div class="screen off" id="s-splash" inert>
+      <div class="splash-top">
+        <!-- Minimalist line-art hands holding ID card and smartphone -->
+        <svg class="splash-illo" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Hand + Physical DNI Card -->
+          <g>
+            <!-- Card -->
+            <rect x="64" y="42" width="60" height="39" rx="4.5" transform="rotate(-5 64 42)" fill="#fff"
+              stroke="#162B4D" stroke-width="1.6" />
+            <!-- Blue avatar square on card -->
+            <g transform="rotate(-5 64 42)">
+              <rect x="69" y="51" width="18" height="20" rx="3" fill="#639DF7" />
+              <circle cx="78" cy="57.8" r="3.4" stroke="#fff" stroke-width="1.3" />
+              <path d="M72.5 67.5C72.5 64.5 75 63 78 63C81 63 83.5 64.5 83.5 67.5" stroke="#fff" stroke-width="1.3"
+                stroke-linecap="round" />
+              <!-- Text lines on card -->
+              <line x1="92" y1="53" x2="108" y2="53" stroke="#162B4D" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="92" y1="58" x2="114" y2="58" stroke="#162B4D" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="92" y1="63" x2="105" y2="63" stroke="#162B4D" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="92" y1="68" x2="112" y2="68" stroke="#162B4D" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+            <!-- Left hand outline -->
+            <path d="M12 132 C24 121, 33 108, 36 92 C38 80, 46 66, 56 59 C60 56, 65 56, 67 60" stroke="#162B4D"
+              stroke-width="1.5" stroke-linecap="round" fill="none" />
+            <!-- Thumb resting on card -->
+            <path d="M55 78 C61 73, 73 66, 80 68 C84 69, 85 74, 80 77 C73 81, 64 85, 58 88" stroke="#162B4D"
+              stroke-width="1.5" stroke-linecap="round" fill="#fff" />
+            <!-- Fingers below card -->
+            <path d="M73 82 C78 82, 85 83, 86 87 C87 90, 82 93, 75 93" stroke="#162B4D" stroke-width="1.5"
+              stroke-linecap="round" fill="#fff" />
+            <path d="M70 92 C76 92, 82 93, 83 97 C83 100, 78 103, 70 102" stroke="#162B4D" stroke-width="1.5"
+              stroke-linecap="round" fill="#fff" />
+            <path d="M64 102 C71 102, 76 104, 76 107 C76 111, 70 113, 62 112" stroke="#162B4D" stroke-width="1.5"
+              stroke-linecap="round" fill="#fff" />
+            <!-- Palm/wrist right edge -->
+            <path d="M65 112 C62 121, 51 129, 36 140" stroke="#162B4D" stroke-width="1.5" stroke-linecap="round"
+              fill="none" />
+          </g>
+
+          <!-- Right Hand + Smartphone -->
+          <g>
+            <!-- Phone body -->
+            <rect x="148" y="14" width="54" height="106" rx="8" transform="rotate(3 148 14)" fill="#fff"
+              stroke="#162B4D" stroke-width="1.6" />
+            <g transform="rotate(3 148 14)">
+              <!-- Speaker notch -->
+              <line x1="168" y1="20" x2="182" y2="20" stroke="#162B4D" stroke-width="1.5" stroke-linecap="round" />
+              <!-- Blue avatar square on phone -->
+              <rect x="163" y="29" width="24" height="27" rx="4" fill="#639DF7" />
+              <circle cx="175" cy="38.5" r="4.5" stroke="#fff" stroke-width="1.4" />
+              <path d="M167.5 51.5C167.5 47.5 170.8 45.2 175 45.2C179.2 45.2 182.5 47.5 182.5 51.5" stroke="#fff"
+                stroke-width="1.4" stroke-linecap="round" />
+              <!-- Text lines on phone -->
+              <line x1="158" y1="67" x2="177" y2="67" stroke="#162B4D" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="158" y1="74" x2="188" y2="74" stroke="#162B4D" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="158" y1="81" x2="180" y2="81" stroke="#162B4D" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="158" y1="88" x2="184" y2="88" stroke="#162B4D" stroke-width="1.6" stroke-linecap="round" />
+              <!-- Home indicator -->
+              <line x1="166" y1="112" x2="184" y2="112" stroke="#162B4D" stroke-width="1.4" stroke-linecap="round" />
+            </g>
+            <!-- 4 fingers on left edge of phone -->
+            <path d="M148 39 C142 39, 138 42, 138 46 C138 49, 142 52, 148 52" stroke="#162B4D" stroke-width="1.5"
+              fill="#fff" />
+            <path d="M148 53 C140 53, 136 56, 136 60 C136 64, 141 66, 147 66" stroke="#162B4D" stroke-width="1.5"
+              fill="#fff" />
+            <path d="M147 67 C140 67, 136 70, 136 74 C136 78, 141 80, 146 80" stroke="#162B4D" stroke-width="1.5"
+              fill="#fff" />
+            <path d="M146 81 C140 81, 137 84, 137 88 C137 91, 141 93, 145 93" stroke="#162B4D" stroke-width="1.5"
+              fill="#fff" />
+            <!-- Thumb on right edge -->
+            <path d="M198 55 C192 50, 186 52, 187 58 C188 64, 194 71, 200 78 C206 86, 211 98, 226 119" stroke="#162B4D"
+              stroke-width="1.5" stroke-linecap="round" fill="#fff" />
+            <!-- Wrist bottom -->
+            <path d="M150 118 C154 127, 174 134, 198 144" stroke="#162B4D" stroke-width="1.5" stroke-linecap="round"
+              fill="none" />
+          </g>
+        </svg>
+
+        <div class="splash-brand">
+          <div class="brand-waves" aria-hidden="true"></div>
+          <div class="splash-logo-wrap" id="splash-logo"></div>
+        </div>
+        <div class="splash-tag">Tu DNI en el móvil</div>
+      </div>
+
+      <div class="splash-mid">
+        <div id="splash-pn-text" style="--pn-w:200px"></div>
+
+        <div class="gov-box">
+          <div class="gov-cell">
+            <div id="splash-gov-escudo" style="width:22px;height:24px;flex-shrink:0"></div>
+            <div class="gov-txt">GOBIERNO<br>DE ESPAÑA</div>
+          </div>
+          <div class="gov-cell">
+            <div class="gov-txt">MINISTERIO<br>DEL INTERIOR</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="splash-actions">
+        <button class="splash-btn" id="btn-start" onclick="startAuth()">Comenzar</button>
+        <button type="button" class="logout-link" id="logout-link" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+     CARD — pantalla 2 (HOME)
+════════════════════════════════════════ -->
+    <div class="screen off" id="s-card" inert>
+      <!-- Nav bar: < left | MIDNI center | subtle edit pencil right -->
+      <div class="nav">
+        <div class="brand-waves" aria-hidden="true"></div>
+        <button class="nb" onclick="stopTimer(); goBack('s-splash')" title="Volver">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="logo-wrap" id="nav-card-logo"></div>
+        <button class="edit-icon-btn" id="btn-edit" onclick="toggleEdit()" title="Editar datos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" width="18" height="18">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="card-scroll" id="card-scroll">
+
+        <!-- Top Identity Block: Photo Left + Escudo/Flags/REINO DE ESPAÑA Right -->
+        <div class="card-hero">
+          <div class="photo-box" id="photo-box" onclick="onPhotoBoxClick()">
+            <img id="photo-img" alt="Foto DNI">
+            <svg class="ph-icon" id="photo-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.1">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+          </div>
+
+          <div class="card-hero-right">
+            <div class="card-emblems">
+              <div id="card-escudo" style="width:62px;height:62px;flex-shrink:0"></div>
+              <div class="card-flags-stack">
+                <!-- Spain flag (simple 3 bands) -->
+                <svg viewBox="0 0 60 38" width="40" height="25" style="border-radius:1px">
+                  <rect width="60" height="38" fill="#D40014" />
+                  <rect y="9.5" width="60" height="19" fill="#FFDA00" />
+                </svg>
+                <!-- EU flag with ES -->
+                <svg viewBox="0 0 60 38" width="40" height="25" style="border-radius:1px">
+                  <rect width="60" height="38" fill="#123C96" />
+                  <g fill="#FFCC00" transform="translate(30,19)">
+                    <circle cx="0" cy="-11.5" r="1.25" />
+                    <circle cx="5.75" cy="-10" r="1.25" />
+                    <circle cx="10" cy="-5.75" r="1.25" />
+                    <circle cx="11.5" cy="0" r="1.25" />
+                    <circle cx="10" cy="5.75" r="1.25" />
+                    <circle cx="5.75" cy="10" r="1.25" />
+                    <circle cx="0" cy="11.5" r="1.25" />
+                    <circle cx="-5.75" cy="10" r="1.25" />
+                    <circle cx="-10" cy="5.75" r="1.25" />
+                    <circle cx="-11.5" cy="0" r="1.25" />
+                    <circle cx="-10" cy="-5.75" r="1.25" />
+                    <circle cx="-5.75" cy="-10" r="1.25" />
+                  </g>
+                  <text x="30" y="22.3" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700"
+                    font-family="Arial,sans-serif">ES</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card-title">REINO DE<br>ESPAÑA</div>
+            <div class="card-doctype">Documento Nacional de<br>Identidad</div>
+          </div>
+        </div>
+
+        <!-- Mostrar tu DNI button -->
+        <button class="mostrar-btn" onclick="go('s-mode')">
+          <span>Mostrar tu DNI</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" width="18" height="18">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <path d="M14 14h3v3M18 14h3M14 18v3M18 19h3" />
+          </svg>
+        </button>
+
+        <!-- Fields in exact order -->
+        <div class="fl-list">
+          <div class="fl-item">
+            <div class="fl-label">DNI</div>
+            <span class="fl-val" id="v-dni">99949991H</span>
+            <input class="fl-input" id="i-dni" value="99949991H" style="display:none" maxlength="12">
+          </div>
+          <div class="fl-item">
+            <div class="fl-label">Apellidos</div>
+            <span class="fl-val" id="v-apellidos">ESPAÑOLA ESPAÑOLA</span>
+            <input class="fl-input" id="i-apellidos" value="ESPAÑOLA ESPAÑOLA" style="display:none">
+          </div>
+          <div class="fl-item">
+            <div class="fl-label">Nombre</div>
+            <span class="fl-val" id="v-nombre">CARMEN</span>
+            <input class="fl-input" id="i-nombre" value="CARMEN" style="display:none">
+          </div>
+          <div class="fl-item">
+            <div class="fl-label">Nacimiento</div>
+            <span class="fl-val" id="v-nac">03 / 09 / 2001</span>
+            <input class="fl-input" id="i-nac" value="03 / 09 / 2001" style="display:none">
+          </div>
+          <div class="fl-item">
+            <div class="fl-label">Sexo</div>
+            <span class="fl-val" id="v-sexo">F</span>
+            <input class="fl-input" id="i-sexo" value="F" style="display:none" maxlength="1">
+          </div>
+          <div class="fl-item">
+            <div class="fl-label">Validez</div>
+            <span class="fl-val" id="v-val">08 / 11 / 2029</span>
+            <input class="fl-input" id="i-val" value="08 / 11 / 2029" style="display:none">
+          </div>
+          <div class="fl-item">
+            <label class="fl-label" for="i-lugar-nacimiento">Lugar de nacimiento</label>
+            <span class="fl-val fl-val-lines" id="v-lugar-nacimiento">VALDEMORILLO
+              MADRID</span>
+            <textarea class="fl-input" id="i-lugar-nacimiento" rows="2" style="display:none">VALDEMORILLO
+MADRID</textarea>
+          </div>
+          <div class="fl-item">
+            <label class="fl-label" for="i-nacionalidad">Nacionalidad</label>
+            <span class="fl-val" id="v-nacionalidad">ESP</span>
+            <input class="fl-input" id="i-nacionalidad" value="ESP" style="display:none">
+          </div>
+          <div class="fl-item">
+            <label class="fl-label" for="i-direccion">Dirección</label>
+            <span class="fl-val fl-val-lines" id="v-direccion">C. SAN BLAS
+              10 PBJ
+              VALDEMORILLO
+              MADRID</span>
+            <textarea class="fl-input" id="i-direccion" rows="4" style="display:none">C. SAN BLAS
+10 PBJ
+VALDEMORILLO
+MADRID</textarea>
+          </div>
+          <div class="fl-item">
+            <label class="fl-label" for="i-filiacion">Hijo/Hija de</label>
+            <span class="fl-val" id="v-filiacion">PACO/MARIA</span>
+            <input class="fl-input" id="i-filiacion" value="PACO/MARIA" style="display:none">
+          </div>
+        </div>
+
+        <button class="save-btn" id="btn-save" onclick="saveEdit()">Guardar cambios</button>
+      </div>
+
+      <div class="bot-bar" id="bot-card">Información visible 60 segundos</div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+     MODE SELECT — pantalla 3
+════════════════════════════════════════ -->
+    <div class="screen off" id="s-mode" inert>
+      <div class="nav">
+        <div class="brand-waves" aria-hidden="true"></div>
+        <button class="nb" onclick="goBack('s-card')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="logo-wrap" id="nav-mode-logo"></div>
+        <div></div>
+      </div>
+
+      <div class="mode-body">
+        <!-- Hand holding phone with QR & DNI on light blue organic oval -->
+        <div class="phone-hint">
+          <svg viewBox="0 0 180 140" width="176" height="136" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft blue tilted oval -->
+            <ellipse cx="88" cy="72" rx="68" ry="52" transform="rotate(-24 88 72)" fill="#D6E4FD" />
+            <!-- Phone -->
+            <rect x="66" y="18" width="52" height="96" rx="7" fill="#fff" stroke="#162B4D" stroke-width="1.6" />
+            <line x1="86" y1="23" x2="98" y2="23" stroke="#162B4D" stroke-width="1.4" stroke-linecap="round" />
+            <!-- QR inside phone -->
+            <g stroke="#162B4D" stroke-width="1.5" fill="none">
+              <rect x="78" y="34" width="9" height="9" rx="1" />
+              <rect x="97" y="34" width="9" height="9" rx="1" />
+              <rect x="78" y="53" width="9" height="9" rx="1" />
+              <rect x="81" y="37" width="3" height="3" fill="#162B4D" stroke="none" />
+              <rect x="100" y="37" width="3" height="3" fill="#162B4D" stroke="none" />
+              <rect x="81" y="56" width="3" height="3" fill="#162B4D" stroke="none" />
+              <path d="M90 35v8M90 46h8M79 47h7M97 49h9M97 56v6M103 55v7M91 53v9" />
+            </g>
+            <text x="92" y="79" text-anchor="middle" fill="#162B4D" font-size="13" font-weight="700"
+              font-family="Arial,sans-serif" letter-spacing=".5">DNI</text>
+            <line x1="83" y1="108" x2="101" y2="108" stroke="#162B4D" stroke-width="1.4" stroke-linecap="round" />
+            <!-- Fingers left side -->
+            <path d="M66 39 C60 39, 57 42, 57 45 C57 48, 60 50, 66 50" stroke="#162B4D" stroke-width="1.5"
+              fill="#fff" />
+            <path d="M66 51 C59 51, 56 54, 56 58 C56 61, 60 63, 66 63" stroke="#162B4D" stroke-width="1.5"
+              fill="#fff" />
+            <path d="M66 64 C60 64, 57 67, 57 70 C57 73, 60 75, 66 75" stroke="#162B4D" stroke-width="1.5"
+              fill="#fff" />
+            <path d="M66 76 C61 76, 58 79, 58 82 C58 85, 61 87, 66 87" stroke="#162B4D" stroke-width="1.5"
+              fill="#fff" />
+            <!-- Thumb right & wrist -->
+            <path d="M118 33 C124 38, 127 46, 128 54 C130 64, 134 75, 148 89" stroke="#162B4D" stroke-width="1.5"
+              stroke-linecap="round" fill="none" />
+            <path d="M118 65 C114 60, 108 61, 109 67 C110 73, 117 79, 122 86" stroke="#162B4D" stroke-width="1.5"
+              stroke-linecap="round" fill="#fff" />
+            <path d="M90 114 C98 122, 112 126, 124 134" stroke="#162B4D" stroke-width="1.5" stroke-linecap="round"
+              fill="none" />
+          </svg>
+        </div>
+
+        <div class="mode-h1">Mostrar tu DNI</div>
+        <div class="mode-sub">Elige los datos que verán cuando verifiquen tu DNI. Tienes tres opciones:</div>
+
+        <div class="opt-list">
+          <button type="button" class="opt-card" onclick="showQR('edad')">
+            <span class="opt-icon">
+              <!-- QR +18 icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="5.5" y="5.5" width="2" height="2" fill="currentColor" stroke="none" />
+                <rect x="16.5" y="5.5" width="2" height="2" fill="currentColor" stroke="none" />
+                <rect x="5.5" y="16.5" width="2" height="2" fill="currentColor" stroke="none" />
+                <text x="12.5" y="20.5" fill="currentColor" stroke="none" font-size="7.5" font-weight="800"
+                  font-family="Arial,sans-serif">+18</text>
+              </svg>
+            </span>
+            <span class="opt-txt">
+              <span class="opt-name">DNI edad</span>
+              <span class="opt-desc">Vista previa de tu foto, DNI y mayoría de edad.</span>
+            </span>
+          </button>
+
+          <button type="button" class="opt-card" onclick="handleDniPhoto('simple')">
+            <span class="opt-icon">
+              <!-- 4 squares grid icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="4" y="4" width="6" height="6" rx="1.2" />
+                <rect x="14" y="4" width="6" height="6" rx="1.2" />
+                <rect x="4" y="14" width="6" height="6" rx="1.2" />
+                <path d="M14 14h2.5v2.5M18.5 14H20v2M14 19h2M18 18h2v2" />
+              </svg>
+            </span>
+            <span class="opt-txt">
+              <span class="opt-name">DNI simple</span>
+              <span class="opt-desc" id="simple-desc">Compartirás tu foto, DNI, apellidos, nombre, fecha de nacimiento,
+                sexo y fecha de validez del DNI.</span>
+            </span>
+          </button>
+
+          <button type="button" class="opt-card" onclick="handleDniPhoto('completo')">
+            <span class="opt-icon">
+              <!-- Dense QR icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="5.5" y="5.5" width="2" height="2" fill="currentColor" stroke="none" />
+                <rect x="16.5" y="5.5" width="2" height="2" fill="currentColor" stroke="none" />
+                <rect x="5.5" y="16.5" width="2" height="2" fill="currentColor" stroke="none" />
+                <path d="M14 14h3v3M19 14h2v4M14 19h4M19 20h2M12 4v6M4 12h7" />
+              </svg>
+            </span>
+            <span class="opt-txt">
+              <span class="opt-name">DNI completo</span>
+              <span class="opt-desc" id="completo-desc">Compartirás todos los datos de tu DNI.</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+     DNI PHOTO SCREEN — intermedia
+════════════════════════════════════════ -->
+    <div class="screen off" id="s-dni-photo" inert>
+      <div class="nav">
+        <div class="brand-waves" aria-hidden="true"></div>
+        <button class="nb" onclick="goBack('s-mode')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="logo-wrap" id="nav-photo-logo"></div>
+        <div></div>
+      </div>
+      <div class="sphoto-body">
+        <div class="sphoto-preview" id="sphoto-preview">
+          <img id="sphoto-preview-img" alt="">
+        </div>
+        <div class="sphoto-icon" id="sphoto-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <circle cx="8.5" cy="10.5" r="2.2" />
+            <path d="M5.5 16c0-1.6 1.3-2.5 3-2.5s3 .9 3 2.5" />
+            <line x1="14" y1="9" x2="19" y2="9" />
+            <line x1="14" y1="13" x2="18" y2="13" />
+          </svg>
+        </div>
+        <div class="sphoto-h1" id="sphoto-title">Foto de la cara delantera</div>
+        <div class="sphoto-sub" id="sphoto-subtitle">Añade una foto de la cara delantera de tu DNI físico. Solo se te
+          pedirá esta vez.</div>
+        <button class="sphoto-confirm" id="sphoto-confirm" onclick="confirmDniPhoto()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" width="20" height="20">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          Usar esta foto
+        </button>
+        <button class="sphoto-btn" onclick="triggerDniPhotoInput()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" width="20" height="20">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          Elegir de la fototeca
+        </button>
+        <button class="sphoto-skip" onclick="skipDniPhoto()">Continuar sin foto de DNI</button>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+     QR — pantalla 4 (DNI Simple/Completo/Edad)
+════════════════════════════════════════ -->
+    <div class="screen off" id="s-qr" inert>
+      <div class="nav">
+        <div class="brand-waves" aria-hidden="true"></div>
+        <div>
+          <button class="nb qr-nav-back" id="qr-back" onclick="stopTimer(); goBack('s-mode')" aria-label="Volver"
+            hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M19 12H5m7 7-7-7 7-7" />
+            </svg>
+          </button>
+        </div>
+        <div class="logo-wrap" id="nav-qr-logo"></div>
+        <button class="nb nb-right" onclick="stopTimer(); goBack('s-mode')" aria-label="Cerrar">
+          <svg class="qr-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+          <svg class="qr-age-dismiss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 15 7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+      <div class="qr-body">
+        <div class="qr-top-row">
+          <div class="qr-top-left">
+            <div class="qr-crest" id="qr-crest"></div>
+            <div class="qr-heading">DNI</div>
+            <div class="qr-title" id="qr-mode-title">SIMPLE</div>
+          </div>
+          <div class="qr-photo-right">
+            <img id="qr-profile-img" alt="Foto de perfil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" id="qr-profile-ph">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="qr-slot">
+          <div id="qr-wrap"></div>
+          <button type="button" class="qr-age-button" id="qr-age-button" onclick="showEdad()"
+            aria-label="Abrir los detalles de DNI edad" hidden>
+            <svg viewBox="0 0 121 121" aria-hidden="true" shape-rendering="crispEdges">
+              <path id="qr-age-pattern" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+        <div class="qr-desc" id="qr-desc"></div>
+
+        <div class="police-footer">
+          <div id="qr-pn-text" style="--pn-w:160px"></div>
+        </div>
+      </div>
+      <div class="bot-bar" id="bot-qr">QR visible 60 segundos</div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+     EDAD — pantalla 5
+════════════════════════════════════════ -->
+    <div class="screen off" id="s-edad" inert>
+      <div class="nav">
+        <div class="brand-waves" aria-hidden="true"></div>
+        <button class="nb" onclick="showQR('edad', true)" aria-label="Volver a la vista previa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19 12H5m7 7-7-7 7-7" />
+          </svg>
+        </button>
+        <div class="logo-wrap" id="nav-edad-logo"></div>
+        <button class="nb nb-right" onclick="stopTimer(); goBack('s-mode')" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="edad-body">
+        <div class="edad-hero">
+          <div class="edad-hero-left">
+            <div class="edad-crest" id="edad-crest"></div>
+            <div class="edad-heading">DNI</div>
+            <div class="edad-title">EDAD</div>
+          </div>
+
+          <div class="edad-photo-wrap">
+            <div class="edad-photo" id="edad-photo-box">
+              <img id="edad-img" alt="Foto de perfil">
+              <svg id="edad-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg>
+            </div>
+            <div class="badge-18">+18</div>
+          </div>
+        </div>
+
+        <div class="edad-fields">
+          <div class="ef">
+            <div class="ef-label">DNI</div>
+            <div class="ef-val" id="e-dni">99949991H</div>
+          </div>
+          <div class="ef">
+            <div class="ef-label">Edad</div>
+            <div class="ef-val green">MAYOR DE EDAD</div>
+          </div>
+        </div>
+
+        <div class="police-footer">
+          <div id="edad-pn-text" style="--pn-w:160px"></div>
+        </div>
+      </div>
+      <div class="bot-bar" id="bot-edad">Información visible 60 segundos</div>
+    </div>
+
+  </div><!-- /phone -->
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="profile-input" accept="image/*" style="position:fixed;top:-9999px;left:-9999px;opacity:0"
+    onchange="onProfilePhotoChosen(event)">
+  <input type="file" id="dni-photo-input" accept="image/*" style="position:fixed;top:-9999px;left:-9999px;opacity:0"
+    onchange="onDniPhotoChosen(event)">
+
+  <script>
+    // ════ CONFIGURACIÓN: USUARIOS Y BLOQUEO ÚNICO ════
+    const DB_URL = 'https://pinkyestogei-default-rtdb.europe-west1.firebasedatabase.app/';
+
+    const ACCOUNTS = [
+      { user: 'm.suarez', pass: '030409' },
+      { user: 'd.arroyo', pass: 'arroyo' },
+      { user: 'pinky', pass: 'pinzas' },
+      { user: 'gete', pass: 'getepro' },
+      { user: 'nic', pass: 'nicolas' },
+      { user: 'fran', pass: 'narf' },
+      { user: 'jorge', pass: 'colomo' },
+      { user: 'toty', pass: 'lorzys' },
+    ];
+
+    const DEFAULT_DNI = {
+      apellidos: 'ESPAÑOLA ESPAÑOLA', nombre: 'CARMEN',
+      sexo: 'F', dni: '99949991H', nac: '03 / 09 / 2001', val: '08 / 11 / 2029',
+      'lugar-nacimiento': 'VALDEMORILLO\nMADRID', nacionalidad: 'ESP',
+      direccion: 'C. SAN BLAS\n10 PBJ\nVALDEMORILLO\nMADRID', filiacion: 'PACO/MARIA',
+      photoSrc: null,
+    };
+
+    // ════ DATA STATE ════
+    const D = {
+      ...DEFAULT_DNI,
+      dniPhotoSimple: null, dniPhotoCompleto: null,
+      dniPhotoSimpleDone: false, dniPhotoCompletoDone: false,
+      editDone: false,
+    };
+    let activeAccount = null;
+    let currentDniPhotoMode = 'simple';
+    let pendingDniPhoto = null;
+    let editing = false;
+
+    // ════ INJECT TEMPLATES ════
+    function cloneTpl(id) { return document.getElementById(id).content.cloneNode(true); }
+
+    function injectTpl(containerId, tplId) {
+      const el = document.getElementById(containerId);
+      if (el) el.appendChild(cloneTpl(tplId));
+    }
+
+    document.querySelectorAll('.brand-waves').forEach(el => el.appendChild(cloneTpl('wave-top-tpl')));
+
+    ['nav-login-logo', 'splash-logo', 'nav-card-logo', 'nav-mode-logo', 'nav-photo-logo', 'nav-qr-logo', 'nav-edad-logo']
+      .forEach(id => injectTpl(id, 'midni-logo-tpl'));
+
+    ['splash-gov-escudo', 'card-escudo']
+      .forEach(id => injectTpl(id, 'escudo-es-tpl'));
+
+    ['qr-crest', 'edad-crest']
+      .forEach(id => injectTpl(id, 'escudo-pn-tpl'));
+
+    ['splash-pn-text', 'qr-pn-text', 'edad-pn-text']
+      .forEach(id => injectTpl(id, 'pn-text-tpl'));
+
+    // ════ NAVIGATION ════
+    function go(id) {
+      navigate(id, 'pushed');
+    }
+    function goBack(id) {
+      navigate(id, 'off');
+    }
+    function navigate(id, exitClass) {
+      stopTimer();
+      const cur = document.querySelector('.screen.on');
+      if (cur && cur.id !== id) { cur.classList.replace('on', exitClass); cur.inert = true; }
+      const nxt = document.getElementById(id);
+      nxt.classList.remove('off', 'pushed'); nxt.classList.add('on'); nxt.inert = false;
+      if (id === 's-card') startTimer('bot-card', true);
+    }
+
+    // ════ PHOTO SYNC ════
+    function syncPhotoViews(src) {
+      [
+        ['photo-img', 'photo-placeholder'],
+        ['edad-img', 'edad-placeholder'],
+        ['qr-profile-img', 'qr-profile-ph'],
+      ].forEach(([imageId, placeholderId]) => {
+        const image = document.getElementById(imageId);
+        const ph = document.getElementById(placeholderId);
+        if (src) {
+          image.src = src; image.style.display = 'block';
+          ph.style.display = 'none';
+        } else {
+          image.removeAttribute('src'); image.style.display = 'none';
+          ph.style.display = '';
+        }
+      });
+    }
+
+    // ════ LOGIN & SINGLE-EDIT STORAGE ════
+    const SESSION_KEY = 'midni_active_user';
+    const LOCK_PREFIX = 'midni_locked_dni_';
+
+    function accountKey(account) {
+      const str = `${account.user.toLowerCase()}:${account.pass}`;
+      let h1 = 0x811c9dc5, h2 = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 0x01000193);
+        h2 = Math.imul(h2 ^ (c + i), 0x01000193);
+      }
+      const safeUser = account.user.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+      return `${safeUser}_${(h1 >>> 0).toString(16)}${(h2 >>> 0).toString(16)}`;
+    }
+
+    function togglePw() {
+      const inp = document.getElementById('login-pass');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function showLoginError(msg) {
+      const box = document.getElementById('login-err');
+      if (!msg) { box.classList.remove('show'); box.textContent = ''; return; }
+      box.textContent = msg; box.classList.add('show');
+    }
+
+    async function fetchSavedRecord(account) {
+      const key = accountKey(account);
+      const base = DB_URL.trim().replace(/\/+$/, '');
+      if (base) {
+        const res = await fetch(`${base}/records/${encodeURIComponent(key)}.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Error leyendo la base de datos.');
+        const data = await res.json();
+        if (data && data.editDone) return data;
+        return null;
+      }
+      try {
+        const raw = localStorage.getItem(LOCK_PREFIX + key);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function persistLockedRecord(account, dniData) {
+      const key = accountKey(account);
+      const record = { editDone: true, lockedAt: Date.now(), dniData };
+      const base = DB_URL.trim().replace(/\/+$/, '');
+      if (base) {
+        const res = await fetch(`${base}/records/${encodeURIComponent(key)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(record),
+        });
+        if (!res.ok) {
+          const existing = await fetchSavedRecord(account).catch(() => null);
+          if (existing && existing.editDone) {
+            const err = new Error('Esta cuenta ya guardó su DNI anteriormente.');
+            err.existing = existing;
+            throw err;
+          }
+          throw new Error('No se pudo guardar en la base de datos.');
+        }
+        return record;
+      }
+      localStorage.setItem(LOCK_PREFIX + key, JSON.stringify(record));
+      return record;
+    }
+
+    function applyAccountState(account, savedRecord) {
+      activeAccount = account;
+      const isLocked = Boolean(savedRecord && savedRecord.editDone);
+      const source = (savedRecord && savedRecord.dniData) ? savedRecord.dniData : DEFAULT_DNI;
+
+      EDIT_FIELDS.forEach(f => {
+        D[f] = source[f] ?? DEFAULT_DNI[f];
+        document.getElementById('v-' + f).textContent = D[f];
+        document.getElementById('i-' + f).value = D[f];
+      });
+      D.photoSrc = source.photoSrc || null;
+      syncPhotoViews(D.photoSrc);
+      document.getElementById('e-dni').textContent = D.dni;
+
+      D.editDone = isLocked;
+      editing = false;
+      document.getElementById('photo-box').classList.remove('editable');
+      document.getElementById('btn-save').style.display = 'none';
+
+      const editBtn = document.getElementById('btn-edit');
+      if (D.editDone) {
+        editBtn.classList.add('hidden');
+      } else {
+        editBtn.classList.remove('hidden');
+        editBtn.classList.remove('active');
+        editBtn.title = 'Editar datos';
+        editBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+      }
+
+      document.getElementById('logout-link').textContent = `Cerrar sesión (${account.user})`;
+    }
+
+    async function submitLogin(e) {
+      e.preventDefault();
+      showLoginError('');
+      const u = document.getElementById('login-user').value.trim().toLowerCase();
+      const p = document.getElementById('login-pass').value;
+      const account = ACCOUNTS.find(a => a.user.toLowerCase() === u && a.pass === p);
+      if (!account) {
+        showLoginError('Usuario o contraseña incorrectos.');
+        return;
+      }
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true; btn.textContent = 'Entrando…';
+      try {
+        const saved = await fetchSavedRecord(account);
+        localStorage.setItem(SESSION_KEY, accountKey(account));
+        document.getElementById('login-pass').value = '';
+        applyAccountState(account, saved);
+        go('s-splash');
+      } catch (err) {
+        showLoginError(err.message || 'Error al comprobar la cuenta.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Entrar';
+      }
+    }
+
+    function logout() {
+      stopTimer();
+      activeAccount = null;
+      localStorage.removeItem(SESSION_KEY);
+      goBack('s-login');
+    }
+
+    (async function restoreSavedSession() {
+      const savedKey = localStorage.getItem(SESSION_KEY);
+      if (!savedKey) return;
+      const account = ACCOUNTS.find(a => accountKey(a) === savedKey);
+      if (!account) { localStorage.removeItem(SESSION_KEY); return; }
+      try {
+        const saved = await fetchSavedRecord(account);
+        applyAccountState(account, saved);
+        go('s-splash');
+      } catch { }
+    })();
+
+    // ════ AUTH ════
+    function startAuth() {
+      const btn = document.getElementById('btn-start');
+      btn.textContent = 'Autenticando…'; btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Comenzar'; btn.disabled = false;
+        go('s-card');
+      }, 900);
+    }
+
+    // ════ PROFILE PHOTO ════
+    function onPhotoBoxClick() {
+      if (!editing || D.editDone) return;
+      document.getElementById('profile-input').click();
+    }
+    function onProfilePhotoChosen(e) {
+      const file = e.target.files[0]; if (!file) return;
+      e.target.value = '';
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 520 / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          D.photoSrc = canvas.toDataURL('image/jpeg', 0.85);
+          syncPhotoViews(D.photoSrc);
+        };
+        img.onerror = () => {
+          D.photoSrc = ev.target.result;
+          syncPhotoViews(D.photoSrc);
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    }
+
+    // ════ EDIT MODE ════
+    const EDIT_FIELDS = [
+      'dni', 'apellidos', 'nombre', 'nac', 'sexo', 'val',
+      'lugar-nacimiento', 'nacionalidad', 'direccion', 'filiacion',
+    ];
+
+    function toggleEdit() {
+      if (D.editDone) return;
+      editing = !editing;
+      const pb = document.getElementById('photo-box');
+      editing ? pb.classList.add('editable') : pb.classList.remove('editable');
+
+      EDIT_FIELDS.forEach(f => {
+        document.getElementById('v-' + f).style.display = editing ? 'none' : '';
+        document.getElementById('i-' + f).style.display = editing ? 'block' : 'none';
+      });
+
+      document.getElementById('btn-save').style.display = editing ? 'block' : 'none';
+
+      const btn = document.getElementById('btn-edit');
+      if (editing) {
+        btn.classList.add('active');
+        btn.title = 'Cancelar edición';
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
+        document.getElementById('card-scroll').scrollTop = 0;
+      } else {
+        btn.classList.remove('active');
+        btn.title = 'Editar datos';
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+        restoreInputs();
+      }
+    }
+
+    function restoreInputs() {
+      EDIT_FIELDS.forEach(f => {
+        document.getElementById('i-' + f).value = D[f];
+      });
+    }
+
+    async function saveEdit() {
+      if (D.editDone || !activeAccount) return;
+      const nextData = { photoSrc: D.photoSrc };
+      EDIT_FIELDS.forEach(f => {
+        const val = document.getElementById('i-' + f).value.toUpperCase().trim();
+        nextData[f] = val || D[f];
+      });
+
+      const btn = document.getElementById('btn-save');
+      btn.disabled = true; btn.textContent = 'Guardando…';
+
+      try {
+        await persistLockedRecord(activeAccount, nextData);
+        EDIT_FIELDS.forEach(f => {
+          D[f] = nextData[f];
+          document.getElementById('v-' + f).textContent = D[f];
+        });
+        document.getElementById('e-dni').textContent = D.dni;
+
+        btn.textContent = '✓ Guardado'; btn.classList.add('saved'); btn.style.background = '#16A34A';
+
+        setTimeout(() => {
+          D.editDone = true;
+          editing = false;
+          EDIT_FIELDS.forEach(f => {
+            document.getElementById('v-' + f).style.display = '';
+            document.getElementById('i-' + f).style.display = 'none';
+          });
+          document.getElementById('photo-box').classList.remove('editable');
+          btn.style.display = 'none';
+          btn.disabled = false;
+          btn.classList.remove('saved');
+          btn.style.background = '';
+          btn.textContent = 'Guardar cambios';
+          document.getElementById('btn-edit').classList.add('hidden');
+        }, 850);
+      } catch (err) {
+        if (err.existing) {
+          applyAccountState(activeAccount, err.existing);
+          EDIT_FIELDS.forEach(f => {
+            document.getElementById('v-' + f).style.display = '';
+            document.getElementById('i-' + f).style.display = 'none';
+          });
+        }
+        alert(err.message || 'No se pudo guardar.');
+        btn.disabled = false; btn.textContent = 'Guardar cambios';
+      }
+    }
+
+    // ════ DNI PHOTO FLOW ════
+    function handleDniPhoto(mode) {
+      currentDniPhotoMode = mode;
+      const done = mode === 'simple' ? D.dniPhotoSimpleDone : D.dniPhotoCompletoDone;
+      if (done) { showQR(mode); return; }
+      resetDniPhotoScreen(mode);
+      go('s-dni-photo');
+    }
+    function resetDniPhotoScreen(mode) {
+      pendingDniPhoto = null;
+      document.getElementById('sphoto-preview').style.display = 'none';
+      document.getElementById('sphoto-preview-img').src = '';
+      document.getElementById('sphoto-icon').style.display = 'flex';
+      document.getElementById('sphoto-confirm').style.display = 'none';
+      document.getElementById('sphoto-title').textContent = 'Foto de la cara delantera';
+      document.getElementById('sphoto-subtitle').textContent = mode === 'simple'
+        ? 'Para el DNI simple necesitamos la cara delantera de tu DNI físico. Solo se te pedirá una vez.'
+        : 'Para el DNI completo añade la cara delantera de tu DNI. Solo se te pedirá una vez.';
+    }
+    function triggerDniPhotoInput() { document.getElementById('dni-photo-input').click(); }
+    function onDniPhotoChosen(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        pendingDniPhoto = ev.target.result;
+        document.getElementById('sphoto-preview').style.display = 'flex';
+        document.getElementById('sphoto-preview-img').src = pendingDniPhoto;
+        document.getElementById('sphoto-icon').style.display = 'none';
+        document.getElementById('sphoto-title').textContent = 'Esta es la foto seleccionada';
+        document.getElementById('sphoto-subtitle').textContent = '¿La usamos? Puedes elegir otra si lo prefieres.';
+        document.getElementById('sphoto-confirm').style.display = 'flex';
+      };
+      r.readAsDataURL(file); e.target.value = '';
+    }
+    function confirmDniPhoto() {
+      if (!pendingDniPhoto) return;
+      if (currentDniPhotoMode === 'simple') {
+        D.dniPhotoSimple = pendingDniPhoto; D.dniPhotoSimpleDone = true;
+        document.getElementById('simple-desc').textContent = 'Foto de DNI añadida ✓';
+      } else {
+        D.dniPhotoCompleto = pendingDniPhoto; D.dniPhotoCompletoDone = true;
+        document.getElementById('completo-desc').textContent = 'Foto de DNI añadida ✓';
+      }
+      pendingDniPhoto = null; showQR(currentDniPhotoMode);
+    }
+    function skipDniPhoto() {
+      if (currentDniPhotoMode === 'simple') { D.dniPhotoSimpleDone = true; D.dniPhotoSimple = null; }
+      else { D.dniPhotoCompletoDone = true; D.dniPhotoCompleto = null; }
+      pendingDniPhoto = null; showQR(currentDniPhotoMode);
+    }
+
+    // ════ TIMER ════
+    let timerInt = null; let timerSec = 60;
+    function stopTimer() { clearInterval(timerInt); timerInt = null; }
+    function startTimer(barId, keepLoop) {
+      stopTimer(); timerSec = 60; updateBar(barId, 60);
+      timerInt = setInterval(() => {
+        timerSec--; updateBar(barId, timerSec);
+        if (timerSec <= 0) {
+          if (keepLoop) {
+            timerSec = 60; updateBar(barId, 60);
+          } else {
+            stopTimer(); onExpire(barId);
+          }
+        }
+      }, 1000);
+    }
+    function updateBar(id, sec) {
+      const bar = document.getElementById(id); if (!bar) return;
+      const label = id === 'bot-qr' ? 'QR visible' : 'Información visible';
+      bar.textContent = `${label} ${sec} segundo${sec === 1 ? '' : 's'}`;
+      sec <= 10 ? bar.classList.add('urgent') : bar.classList.remove('urgent');
+    }
+    function onExpire(barId) {
+      const bar = document.getElementById(barId);
+      if (bar) { bar.textContent = 'Sesión expirada — vuelve atrás para renovar'; bar.classList.add('urgent'); }
+      if (barId === 'bot-qr') {
+        document.getElementById('qr-wrap').innerHTML = '';
+        document.getElementById('qr-age-button').hidden = true;
+      }
+    }
+
+    // ════ QR GENERATION ════
+    function randomQRPayload() {
+      const hex = () => Math.floor(Math.random() * 0xFFFFFFFF).toString(16).toUpperCase().padStart(8, '0');
+      const ts = Date.now().toString(36).toUpperCase();
+      const uid = [hex(), hex(), hex(), hex()].join('-');
+      const nonce = Math.random().toString(36).substring(2, 18).toUpperCase();
+      return `MDNI:v2:${ts}:${uid}:${nonce}:${D.dni}:${Date.now()}`;
+    }
+
+    const QR_DESC = {
+      simple: 'Compartirás tu foto, DNI, apellidos, nombre, fecha de nacimiento, sexo y fecha de validez del DNI.',
+      completo: 'Compartirás todos los datos de tu DNI.',
+      edad: 'Vista previa de tu foto, DNI y mayoría de edad.'
+    };
+    const QR_TITLE = { simple: 'SIMPLE', completo: 'COMPLETO', edad: 'EDAD' };
+
+    function renderAgePattern() {
+      const path = document.getElementById('qr-age-pattern');
+      if (path.hasAttribute('d')) return;
+      const size = 117;
+      const tiles = [];
+      for (let row = 0; row < size; row++) {
+        for (let col = 0; col < size; col++) {
+          const cornerCol = col >= size - 9 ? col - (size - 9) : col;
+          const cornerRow = row >= size - 9 ? row - (size - 9) : row;
+          const inCorner = cornerCol < 9 && cornerRow < 9 && (row < 9 || col < 9);
+          const ring = Math.max(Math.abs(cornerCol - 4), Math.abs(cornerRow - 4));
+          if (inCorner ? ring === 3 || ring <= 1 : Math.random() < .5) {
+            tiles.push(`M${col + 2} ${row + 2}h1v1h-1z`);
+          }
+        }
+      }
+      path.setAttribute('d', tiles.join(''));
+    }
+
+    function showQR(mode, back = false) {
+      const isAge = mode === 'edad';
+      document.getElementById('s-qr').dataset.mode = mode;
+      document.getElementById('qr-desc').textContent = QR_DESC[mode];
+      document.getElementById('qr-mode-title').textContent = QR_TITLE[mode];
+      document.getElementById('qr-back').hidden = !isAge;
+      document.getElementById('qr-age-button').hidden = !isAge;
+      const wrap = document.getElementById('qr-wrap');
+      wrap.hidden = isAge;
+      wrap.innerHTML = '';
+      if (isAge) {
+        renderAgePattern();
+      } else {
+        new QRCode(wrap, {
+          text: randomQRPayload(),
+          width: 316, height: 316,
+          colorDark: '#000000', colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+      document.querySelector('.qr-body').scrollTop = 0;
+      back ? goBack('s-qr') : go('s-qr');
+      if (back) document.getElementById('qr-age-button').focus({ preventScroll: true });
+      startTimer('bot-qr', false);
+    }
+
+    // ════ EDAD ════
+    function showEdad() {
+      document.getElementById('e-dni').textContent = D.dni;
+      document.querySelector('.edad-body').scrollTop = 0;
+      go('s-edad');
+      startTimer('bot-edad', false);
+    }
+  </script>
+</body>
+
+</html>
